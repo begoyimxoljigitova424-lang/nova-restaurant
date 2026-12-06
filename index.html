@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c2d">
+  <title>NOVA RESTAURANT | Restoran menyusi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">NOVA <span>RESTAURANT</span></a>
+
+    <div class="table-info">
+      <span>STOL</span>
+      <strong id="tableNumber">1</strong>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">NOVA RESTAURANT</p>
+        <h1>Mazali taomlar,<br>
+          <span>unutilmas taassurotlar!</span>
+        </h1>
+        <p>Sevimli taomlaringizni tanlang va buyurtmangizni bizga yuboring.</p>
+      </div>
+      <div class="chef-photo" id="chefPhoto">
+        <span>OSHPAZ SURATI</span>
+      </div>
+    </section>
+
+    <section class="menu-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BIZNING MENYU</p>
+          <h2>Taomlarimiz</h2>
+        </div>
+        <input id="searchInput" type="search" placeholder="Taom qidirish...">
+      </div>
+
+      <div class="categories" id="categories"></div>
+      <div class="food-grid" id="foodList"></div>
+    </section>
+
+    <section class="orders-section">
+      <p class="eyebrow">BUYURTMALARINGIZ</p>
+      <h2>Buyurtmalarim</h2>
+      <div id="myOrders">
+        <p class="empty-text">Hozircha buyurtmalar mavjud emas.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="cart-button" id="cartButton">
+    Savatcha <span id="cartCount">0</span>
+  </button>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <button class="close-button" id="closeCart">×</button>
+      <h2>Savatchangiz</h2>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-total">
+        <span>Jami:</span>
+        <strong id="cartTotal">0 so'm</strong>
+      </div>
+
+      <button class="primary-button" id="orderButton">
+        Buyurtma berish
+      </button>
+
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <a href="admin.html" class="admin-access-btn">
+  ⚙ Admin paneliga kirish
+</a>
+
+<style>
+.admin-access-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 9999;
+  background: #082c52;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0,0,0,.2);
+}
+.admin-access-btn:hover {
+  background: #0878ed;
+}
+</style>
+</body>
+</html>
+

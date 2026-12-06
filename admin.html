@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09291e">
+  <title>NOVA RESTAURANT | Admin panel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:25px;
+    }
+    .admin-tag {
+      background:#e9dfc8;
+      color:#123c2d;
+      padding:9px 15px;
+      border-radius:20px;
+      font-size:13px;
+      font-weight:700;
+    }
+    .admin-form {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-top:20px;
+    }
+    .admin-form .field {
+      display:grid;
+      gap:8px;
+    }
+    .admin-form input,.admin-form select {
+      width:100%;
+    }
+    .admin-form .full {
+      grid-column:1/-1;
+    }
+    .admin-form button {
+      min-height:48px;
+    }
+    .admin-list {
+      display:grid;
+      gap:12px;
+      margin-top:20px;
+    }
+    .admin-food {
+      display:flex;
+      align-items:center;
+      gap:15px;
+      padding:14px;
+      border:1px solid #e9e4d9;
+      border-radius:15px;
+      background:white;
+    }
+    .admin-food img {
+      width:85px;
+      height:75px;
+      object-fit:cover;
+      border-radius:12px;
+    }
+    .admin-food-info {
+      flex:1;
+      min-width:0;
+    }
+    .admin-food-info h3 {
+      color:#123c2d;
+      margin-bottom:5px;
+    }
+    .admin-food-info p {
+      color:#7b857e;
+      font-size:14px;
+    }
+    .admin-delete {
+      background:#f8e8e5;
+      color:#a13d32;
+    }
+    .admin-delete:hover {
+      background:#a13d32;
+      color:white;
+    }
+    .admin-section {
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      box-shadow:0 8px 28px rgba(20,45,33,.08);
+      margin-bottom:25px;
+    }
+    @media(max-width:600px) {
+      .admin-form {grid-template-columns:1fr;}
+      .admin-form .full {grid-column:auto;}
+      .admin-food {flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">NOVA <span>RESTAURANT</span></a>
+    <span class="admin-tag">ADMIN PANEL</span>
+  </header>
+
+  <main class="container">
+
+    <div class="admin-heading">
+      <div>
+        <p class="eyebrow">BOSHQARUV MARKAZI</p>
+        <h2>Admin panel</h2>
+        <p style="color:#7b857e;margin-top:7px">
+          Restoran menyusini boshqaring
+        </p>
+      </div>
+      <a href="kitchen.html">
+        <button type="button">Oshxona paneli</button>
+      </a>
+    </div>
+
+    <section class="admin-section">
+      <p class="eyebrow">YANGI MAHSULOT</p>
+      <h2>Taom qo‘shish</h2>
+
+      <div class="admin-form">
+        <div class="field">
+          <label for="foodName">Taom nomi</label>
+          <input id="foodName" type="text" placeholder="Masalan: Sho‘rva">
+        </div>
+
+        <div class="field">
+          <label for="foodPrice">Narxi (so‘m)</label>
+          <input id="foodPrice" type="number" min="1" placeholder="25000">
+        </div>
+
+        <div class="field">
+          <label for="foodCategory">Kategoriya</label>
+          <select id="foodCategory">
+            <option value="Milliy taomlar">Milliy taomlar</option>
+            <option value="Fast food">Fast food</option>
+            <option value="Ichimliklar">Ichimliklar</option>
+            <option value="Salatlar">Salatlar</option>
+            <option value="Shirinliklar">Shirinliklar</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="foodImage">Taom rasmi havolasi</label>
+          <input id="foodImage" type="url" placeholder="https://...">
+        </div>
+
+        <div class="field full">
+          <button id="addFoodButton" type="button">
+            + Taomni menyuga qo‘shish
+          </button>
+          <p id="adminMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <p class="eyebrow">MENYU BOSHQARUVI</p>
+      <h2>Mavjud taomlar</h2>
+      <div id="adminFoodList" class="admin-list">
+        Yuklanmoqda...
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
