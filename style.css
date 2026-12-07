@@ -459,3 +459,29 @@ button:disabled {
     bottom: 15px;
   }
 }
+/* NOVA bosh oshpazi */
+.chef-container {
+  text-align: center;
+  padding: 15px;
+}
+
+.chef-photo {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 6px solid #d4af37;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.chef-container h3 {
+  color: #123c2d;
+  margin: 12px 0 4px;
+  font-size: 20px;
+}
+
+.chef-container p {
+  color: #777;
+  margin: 0;
+}

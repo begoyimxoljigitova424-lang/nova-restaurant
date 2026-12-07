@@ -29,10 +29,14 @@
         </h1>
         <p>Sevimli taomlaringizni tanlang va buyurtmangizni bizga yuboring.</p>
       </div>
-      <div class="chef-photo" id="chefPhoto">
-        <span>OSHPAZ SURATI</span>
-      </div>
-    </section>
+      <div class="chef-container">
+  <img src="oshpaz-nova.png"
+       alt="NOVA RESTAURANT bosh oshpazi"
+       class="chef-photo">
+  <h3>NOVA RESTAURANT</h3>
+  <p>Bosh oshpaz</p>
+</div>
+</section>
 
     <section class="menu-section">
       <div class="section-heading">
@@ -82,9 +86,7 @@
   </div>
 
   <script type="module" src="app.js"></script>
-  <a href="admin.html" class="admin-access-btn">
-  ⚙ Admin paneliga kirish
-</a>
+  
 
 <style>
 .admin-access-btn {
@@ -104,7 +106,47 @@
 .admin-access-btn:hover {
   background: #0878ed;
 }
+.staff-access {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 25px 15px;
+}
+
+.staff-btn {
+  display: inline-block;
+  padding: 15px 24px;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.admin-btn {
+  background: #082c52;
+}
+
+.kitchen-btn {
+  background: #9a6b24;
+}
+
+.staff-btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
 </style>
+<div class="staff-access">
+  <a href="admin.html" class="staff-btn admin-btn">
+    ⚙ ADMIN PANELI
+  </a>
+
+  <a href="kitchen.html" class="staff-btn kitchen-btn">
+    👨‍🍳 OSHXONA PANELI
+  </a>
+</div>
 </body>
 </html>
 

@@ -1,3 +1,4 @@
+
 import { adminDb as db, adminAuth as auth } from "./firebase-config.js";
 
 import {
@@ -14,10 +15,8 @@ import {
 
 const ADMIN_EMAIL = "begoyimxoljigitova424@gmail.com";
 
-
 const ordersList = document.getElementById("ordersList");
 
-// Admin kirish oynasi
 const loginBox = document.createElement("section");
 loginBox.className = "order-card";
 
@@ -32,7 +31,6 @@ loginBox.innerHTML = `
 ordersList.parentNode.insertBefore(loginBox, ordersList);
 ordersList.hidden = true;
 
-// Kirish
 document.getElementById("kitchenLogin").addEventListener("click", async () => {
   const email = document.getElementById("kitchenEmail").value.trim();
   const password = document.getElementById("kitchenPassword").value;
@@ -51,17 +49,17 @@ document.getElementById("kitchenLogin").addEventListener("click", async () => {
   }
 });
 
-// Buyurtmalarni chiqarish
 function loadOrders() {
   onValue(ref(db, "orders"), snapshot => {
     ordersList.innerHTML = "";
 
     if (!snapshot.exists()) {
-      ordersList.innerHTML = "<p>Hozircha buyurtmalar yo‘q.</p>";
+      ordersList.textContent = "Hozircha buyurtmalar yo‘q.";
       return;
     }
 
-    const orders = Object.entries(snapshot.val()).reverse();
+    const orders = Object.entries(snapshot.val())
+      .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
 
     orders.forEach(([id, order]) => {
       const card = document.createElement("section");
@@ -83,27 +81,44 @@ function loadOrders() {
 
       const total = document.createElement("p");
       total.textContent =
-        "Jami: " + Number(order.total).toLocaleString("uz-UZ") + " so‘m";
+        "Jami: " + Number(order.total || 0).toLocaleString("uz-UZ") + " so‘m";
       card.appendChild(total);
 
+      const currentStatus = order.status || "Yangi";
+
       const status = document.createElement("p");
-      status.textContent = "Holati: " + (order.status || "Yangi");
+      status.textContent = "Holati: " + currentStatus;
       card.appendChild(status);
 
       const button = document.createElement("button");
-      button.textContent =
-        order.status === "Tayyor" ? "Tayyor" : "Tayyor deb belgilash";
 
-      button.disabled = order.status === "Tayyor";
+      if (currentStatus === "Yangi") {
+        button.textContent = "Tayyorlanmoqda";
+      } else if (currentStatus === "Tayyorlanmoqda") {
+        button.textContent = "Tayyor deb belgilash";
+      } else {
+        button.textContent = "Tayyor";
+        button.disabled = true;
+      }
 
       button.addEventListener("click", async () => {
+        const nextStatus =
+          currentStatus === "Yangi"
+            ? "Tayyorlanmoqda"
+            : "Tayyor";
+
+        button.disabled = true;
+
         try {
-          await update(ref(db), {
-            [`orders/${id}/status`]: "Tayyor",
-            [`customerOrders/${order.customerId}/${id}/status`]: "Tayyor"
-          });
+          const updates = {};
+
+          updates[`orders/${id}/status`] = nextStatus;
+          updates[`customerOrders/${order.customerId}/${id}/status`] = nextStatus;
+
+          await update(ref(db), updates);
         } catch (error) {
           alert("Xatolik: " + error.message);
+          button.disabled = false;
         }
       });
 
@@ -111,16 +126,15 @@ function loadOrders() {
       ordersList.appendChild(card);
     });
   }, error => {
-    ordersList.textContent = "Buyurtmalarni yuklashda xatolik: " + error.message;
+    ordersList.textContent =
+      "Buyurtmalarni yuklashda xatolik: " + error.message;
   });
 }
 
-// Admin holatini tekshirish
 onAuthStateChanged(auth, user => {
   if (user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
     loginBox.hidden = true;
     ordersList.hidden = false;
-
     loadOrders();
   } else {
     ordersList.hidden = true;

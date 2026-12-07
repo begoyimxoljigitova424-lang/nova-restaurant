@@ -93,7 +93,7 @@ const foodImages = {
   "norin": "https://cdn.prod.website-files.com/60423ce08bd7d3ce169059e4/61deb467bacb19ce5ac361f6_4-Uzbek-Norin.jpeg",
 
   "mastava": "https://cdn.nur.kz/images/1200x675/450781f75caef4d4.jpeg?version=1",
-"shorva": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",
+"shorva": "https://fissman.ru/upload/dev2fun.imagecompress/webp/medialibrary/385/shurpashurpa-retsept.webp",
 
   "lavash": "photo-1529006557810-274b9b2fc783",
   "gamburger": "photo-1568901346375-23c9450c58cd",
@@ -102,7 +102,7 @@ const foodImages = {
 
   "hot-dog": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/plain_hot_dog.jpg",
 
-  "doner": "photo-1529006557810-274b9b2fc783",
+  "doner": "https://www.yurtalanrestorant.com/uploads/1776164623-61fe64.png",
   "kartoshka fri": "photo-1573080496219-bb080dd4f877",
 
   "achichuk": "photo-1547592180-85f173990554",
