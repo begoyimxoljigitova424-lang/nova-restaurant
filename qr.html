@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA RESTAURANT — Stol QR kodlari</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:30px;font-family:Arial;background:#f3f6f5;color:#123c2d}
+header{text-align:center;margin-bottom:30px}
+h1{margin-bottom:8px}
+p{color:#66736d}
+.container{max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.table{background:white;border-radius:16px;padding:22px;text-align:center;box-shadow:0 5px 20px #00000010}
+.table h2{margin:0 0 15px}
+.qr{display:flex;justify-content:center;min-height:140px;margin-bottom:12px}
+button{background:#123c2d;color:white;border:0;border-radius:9px;padding:11px 16px;cursor:pointer}
+button:hover{background:#1b654b}
+@media print{
+body{background:white;padding:10px}
+.table{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+button{display:none}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🌿 NOVA RESTAURANT</h1>
+<h2>Stollar uchun QR kodlar</h2>
+<p>Har bir stolga alohida QR kod</p>
+<button onclick="window.print()">QR kodlarni chop etish</button>
+</header>
+<div class="grid" id="tables"></div>
+</div>
+
+<script>
+const baseURL = "https://begoyimxoljigitova424-lang.github.io/nova-restaurant/";
+const container = document.getElementById("tables");
+
+for(let i=1;i<=10;i++){
+  const card=document.createElement("div");
+  card.className="table";
+  card.innerHTML=`
+    <h2>${i}-STOL</h2>
+    <div class="qr" id="qr${i}"></div>
+    <p>Buyurtma berish uchun skanerlang</p>
+    <button onclick="downloadQR(${i})">QR kodni yuklash</button>
+  `;
+  container.appendChild(card);
+
+  new QRCode(document.getElementById("qr"+i),{
+    text:baseURL+"?table="+i,
+    width:140,
+    height:140
+  });
+}
+
+function downloadQR(number){
+  const qr=document.querySelector("#qr"+number+" img");
+  if(!qr){alert("QR kod tayyorlanmoqda");return;}
+  const link=document.createElement("a");
+  link.href=qr.src;
+  link.download="NOVA-STOL-"+number+".png";
+  link.click();
+}
+</script>
+</body>
+</html>
